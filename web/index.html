@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Système expert d'aide au diagnostic médical</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="entete">
+  <div class="conteneur">
+    <h1>Système expert d'aide au diagnostic médical</h1>
+    <p class="sous-titre">Projet pédagogique · SWI-Prolog · HTTP · JSON</p>
+  </div>
+</header>
+
+<div class="bandeau" role="note">
+  <div class="conteneur">
+    <strong>Outil pédagogique uniquement.</strong>
+    Il ne pose aucun diagnostic et ne remplace pas un professionnel de santé.
+    En cas de signe grave (difficulté à respirer, confusion, convulsions, saignements…),
+    contactez immédiatement les services d'urgence.
+  </div>
+</div>
+
+<main class="conteneur grille">
+
+  <!-- ================= 1. SAISIE DES FAITS ================= -->
+  <section class="carte" aria-labelledby="titre-faits">
+    <h2 id="titre-faits">1. Signes observés</h2>
+    <p class="aide">Cochez les signes présents puis lancez l'analyse.</p>
+
+    <div class="barre-outils">
+      <input type="search" id="recherche" placeholder="Rechercher un signe (ex. toux, fièvre)…"
+             aria-label="Rechercher un signe" autocomplete="off">
+    </div>
+
+    <div class="exemples" aria-label="Exemples de cas fictifs">
+      <span class="exemples-titre">Cas fictifs :</span>
+      <button type="button" class="lien" data-exemple="fievre,frissons,cephalees,sueurs">Fièvre et frissons</button>
+      <button type="button" class="lien" data-exemple="debut_brutal,fievre,toux_seche,fatigue,douleurs_musculaires">Syndrome grippal</button>
+      <button type="button" class="lien" data-exemple="toux,fievre,difficulte_respiratoire">Toux fébrile</button>
+      <button type="button" class="lien" data-exemple="ecoulement_nasal,nez_bouche,eternuements">Nez qui coule</button>
+    </div>
+
+    <form id="formulaire-faits" novalidate>
+      <div id="liste-categories" aria-live="polite">
+        <p class="chargement">Chargement des signes depuis le serveur…</p>
+      </div>
+
+      <div class="actions">
+        <span id="compteur" class="compteur">0 signe sélectionné</span>
+        <button type="button" id="bouton-reinitialiser" class="bouton secondaire">Réinitialiser</button>
+        <button type="submit" id="bouton-analyser" class="bouton principal" disabled>Analyser</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ================= 2. RÉSULTATS ================= -->
+  <section class="carte" aria-labelledby="titre-resultats">
+    <h2 id="titre-resultats">2. Hypothèses du système</h2>
+
+    <div id="zone-message" class="message" hidden></div>
+
+    <div id="zone-vide" class="vide">
+      <p>Les hypothèses s'afficheront ici après l'analyse.</p>
+    </div>
+
+    <div id="zone-resultats" hidden>
+      <div id="zone-gravite" class="gravite"></div>
+
+      <div id="faits-envoyes" class="faits-envoyes"></div>
+
+      <ol id="liste-hypotheses" class="hypotheses"></ol>
+
+      <h3>Explications</h3>
+      <ul id="liste-explications" class="explications"></ul>
+
+      <details class="json-brut">
+        <summary>Voir la réponse JSON brute</summary>
+        <pre id="json-brut"></pre>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    Interface : Groupe 6 · Moteur : Groupe 5 · Bases : Groupes 2, 3 et 4 ·
+    Les scores sont des poids heuristiques, pas des probabilités cliniques.
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
